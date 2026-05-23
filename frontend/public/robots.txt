@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /reset-password
+Disallow: /setup
+
+Sitemap: https://your-domain.com/sitemap.xml

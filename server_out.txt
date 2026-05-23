@@ -1,0 +1,36 @@
+02:13:36 [32minfo[39m: 
+╔═══════════════════════════════════════════════╗
+║     ERP Expense Management System - API       ║
+║     Running on http://0.0.0.0:5000              ║
+║     Environment: development                 ║
+╚═══════════════════════════════════════════════╝
+   
+02:13:36 [32minfo[39m: 📁 Database found 
+02:13:36 [32minfo[39m: ✓ Application is ready 
+02:13:38 [32minfo[39m: 127.0.0.1 - - [22/May/2026:23:13:38 +0000] "GET /api/health HTTP/1.1" 200 91 "-" "curl/8.13.0" 
+02:13:53 [32minfo[39m: 127.0.0.1 - - [22/May/2026:23:13:53 +0000] "GET /api/health HTTP/1.1" 200 92 "-" "curl/8.13.0" 
+02:13:59 [31merror[39m: Error caught by handler Expected property name or '}' in JSON at position 1 (line 1 column 2) {"stack":"SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)\n    at JSON.parse (<anonymous>)\n    at parse (C:\\web-projects\\expense-erp-system\\backend\\node_modules\\body-parser\\lib\\types\\json.js:92:19)\n    at C:\\web-projects\\expense-erp-system\\backend\\node_modules\\body-parser\\lib\\read.js:128:18\n    at AsyncResource.runInAsyncScope (node:async_hooks:227:14)\n    at invokeCallback (C:\\web-projects\\expense-erp-system\\backend\\node_modules\\raw-body\\index.js:238:16)\n    at done (C:\\web-projects\\expense-erp-system\\backend\\node_modules\\raw-body\\index.js:227:7)\n    at IncomingMessage.onEnd (C:\\web-projects\\expense-erp-system\\backend\\node_modules\\raw-body\\index.js:287:7)\n    at IncomingMessage.emit (node:events:509:28)\n    at endReadableNT (node:internal/streams/readable:1735:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)","path":"/api/auth/login","method":"POST","ip":"127.0.0.1"}
+02:14:06 [32minfo[39m: User logged in: admin {"userId":"1324abd4-d7c2-40a6-b764-64025133ab09","role":"super_admin"}
+02:14:06 [32minfo[39m: 127.0.0.1 - - [22/May/2026:23:14:06 +0000] "POST /api/auth/login HTTP/1.1" 200 706 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.19041.6456" 
+02:14:15 [32minfo[39m: User logged in: admin {"userId":"1324abd4-d7c2-40a6-b764-64025133ab09","role":"super_admin"}
+02:14:15 [32minfo[39m: 127.0.0.1 - - [22/May/2026:23:14:15 +0000] "POST /api/auth/login HTTP/1.1" 200 706 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.19041.6456" 
+02:14:15 [32minfo[39m: 127.0.0.1 - - [22/May/2026:23:14:15 +0000] "GET /api/auth/check-session HTTP/1.1" 200 273 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.19041.6456" 
+02:14:15 [32minfo[39m: 127.0.0.1 - - [22/May/2026:23:14:15 +0000] "GET /api/auth/profile HTTP/1.1" 200 300 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.19041.6456" 
+02:14:23 [32minfo[39m: User logged in: admin {"userId":"1324abd4-d7c2-40a6-b764-64025133ab09","role":"super_admin"}
+02:14:23 [32minfo[39m: 127.0.0.1 - - [22/May/2026:23:14:23 +0000] "POST /api/auth/login HTTP/1.1" 200 706 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.19041.6456" 
+02:14:23 [32minfo[39m: 127.0.0.1 - - [22/May/2026:23:14:23 +0000] "GET /api/users?page=1&limit=5 HTTP/1.1" 200 443 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.19041.6456" 
+02:14:23 [32minfo[39m: 127.0.0.1 - - [22/May/2026:23:14:23 +0000] "GET /api/users/roles HTTP/1.1" 200 2065 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.19041.6456" 
+02:14:23 [32minfo[39m: 127.0.0.1 - - [22/May/2026:23:14:23 +0000] "GET /api/expenses/stats HTTP/1.1" 200 132 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.19041.6456" 
+02:14:34 [32minfo[39m: User logged in: admin {"userId":"1324abd4-d7c2-40a6-b764-64025133ab09","role":"super_admin"}
+02:14:34 [32minfo[39m: 127.0.0.1 - - [22/May/2026:23:14:34 +0000] "POST /api/auth/login HTTP/1.1" 200 706 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.19041.6456" 
+02:14:34 [32minfo[39m: 127.0.0.1 - - [22/May/2026:23:14:34 +0000] "GET /api/employees?page=1&limit=5 HTTP/1.1" 200 70 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.19041.6456" 
+02:14:34 [32minfo[39m: 127.0.0.1 - - [22/May/2026:23:14:34 +0000] "GET /api/projects?page=1&limit=5 HTTP/1.1" 200 70 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.19041.6456" 
+02:14:35 [32minfo[39m: 127.0.0.1 - - [22/May/2026:23:14:35 +0000] "GET /api/treasury/accounts HTTP/1.1" 200 15 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.19041.6456" 
+02:14:35 [32minfo[39m: 127.0.0.1 - - [22/May/2026:23:14:35 +0000] "GET /api/reports/dashboard HTTP/1.1" 200 204 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.19041.6456" 
+02:15:09 [32minfo[39m: User logged in: admin {"userId":"1324abd4-d7c2-40a6-b764-64025133ab09","role":"super_admin"}
+02:15:09 [32minfo[39m: 127.0.0.1 - - [22/May/2026:23:15:09 +0000] "POST /api/auth/login HTTP/1.1" 200 706 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.19041.6456" 
+02:15:18 [32minfo[39m: 127.0.0.1 - - [22/May/2026:23:15:18 +0000] "GET /api/setup/status HTTP/1.1" 200 35 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.19041.6456" 
+02:15:24 [32minfo[39m: 127.0.0.1 - - [22/May/2026:23:15:24 +0000] "GET /api/setup/diagnose HTTP/1.1" 200 496 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.19041.6456" 
+02:16:28 [32minfo[39m: User logged in: admin {"userId":"1324abd4-d7c2-40a6-b764-64025133ab09","role":"super_admin"}
+02:16:28 [32minfo[39m: 127.0.0.1 - - [22/May/2026:23:16:28 +0000] "POST /api/auth/login HTTP/1.1" 200 706 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.19041.6456" 
+02:16:28 [32minfo[39m: 127.0.0.1 - - [22/May/2026:23:16:28 +0000] "GET /api/expenses/categories HTTP/1.1" 422 131 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.19041.6456" 

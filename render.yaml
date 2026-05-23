@@ -1,0 +1,94 @@
+# Render Blueprint Configuration
+# Deploy with: https://render.com/docs/blueprint-spec
+
+databases:
+  - name: expense-erp-db
+    databaseName: expense_erp
+    region: oregon
+    plan: free
+    ipAllowList: []
+    postgresMajorVersion: 16
+
+services:
+  # ===== BACKEND API =====
+  - type: web
+    name: expense-erp-api
+    runtime: node
+    region: oregon
+    plan: free
+    branch: main
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && node src/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "5000"
+      - key: DB_TYPE
+        value: postgresql
+      - key: DB_HOST
+        fromDatabase:
+          name: expense-erp-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: expense-erp-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: expense-erp-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: expense-erp-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: expense-erp-db
+          property: password
+      - key: DB_SSL
+        value: "true"
+      - key: JWT_SECRET
+        generateValue:
+          length: 64
+      - key: JWT_REFRESH_SECRET
+        generateValue:
+          length: 64
+      - key: ENCRYPTION_KEY
+        generateValue:
+          length: 32
+      - key: CORS_ORIGIN
+        value: https://expense-erp-frontend.onrender.com
+      - key: LOG_LEVEL
+        value: warn
+
+  # ===== FRONTEND (Static Site) =====
+  - type: web
+    name: expense-erp-frontend
+    runtime: static
+    region: oregon
+    plan: free
+    branch: main
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: frontend/dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://expense-erp-api.onrender.com
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
